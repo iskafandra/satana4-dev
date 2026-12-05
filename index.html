@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="Satana! — Italian Bracelets">
 <meta name="twitter:description" content="Armá tu pulsera italiana personalizada y pedila por Instagram.">
 <meta name="twitter:image" content="https://satanaib.github.io/ib/logo.jpg">
-<script src="config.js"></script>
-<script src="charms.js"></script>
+<script src="config.js?v=3"></script>
+<script src="charms.js?v=2"></script>
 <script src="designs.js"></script>
 <script src="sortable.min.js"></script>
 <style>
@@ -233,22 +233,192 @@ height: 100%;
 cursor: grab;
 z-index: 2;
 }
-/* --- CATÁLOGO DE DIJES (dentro de Personalizada) --- */
+/* --- CATÁLOGO DE DIJES (dentro de Pulsera) --- */
+.catalog-toolbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 10px 15px;
+background-color: var(--bg-paper);
+border-bottom: 1px solid #ECE5D8;
+flex-shrink: 0;
+flex-wrap: wrap;
+}
+.catalog-toolbar-info {
+display: flex;
+align-items: baseline;
+gap: 10px;
+min-width: 0;
+}
+.section-title {
+font-size: 0.72rem;
+color: #3A332B;
+margin: 0;
+text-transform: uppercase;
+font-family: var(--font-ui);
+font-weight: 500;
+letter-spacing: 2.2px;
+}
+.metal-price-hint {
+font-family: var(--font-ui);
+font-size: 0.68rem;
+color: #7A7160;
+letter-spacing: 0.3px;
+white-space: nowrap;
+}
+.metal-switch {
+display: inline-flex;
+align-items: center;
+background: #F1E9DA;
+padding: 3px;
+border-radius: 24px;
+border: 1px solid #E4D9C5;
+gap: 2px;
+}
+.metal-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 6px 12px;
+border-radius: 20px;
+border: none;
+background: transparent;
+color: #6E6656;
+font-family: var(--font-ui);
+font-weight: 500;
+font-size: 0.68rem;
+letter-spacing: 1px;
+text-transform: uppercase;
+box-shadow: none;
+cursor: pointer;
+transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.metal-btn.active {
+background: #FFFDF9;
+color: #2A241C;
+font-weight: 600;
+box-shadow: 0 1px 4px rgba(42,36,28,0.12);
+}
+.metal-dot {
+width: 11px;
+height: 11px;
+border-radius: 50%;
+flex-shrink: 0;
+display: inline-block;
+}
+.metal-dot.silver {
+background: linear-gradient(135deg, #FAFAFA 0%, #9E9E9E 52%, #E0E0E0 100%);
+border: 1px solid rgba(0,0,0,0.22);
+}
+.metal-dot.gold {
+background: linear-gradient(135deg, #FFF2BD 0%, #C49128 52%, #F1CF7A 100%);
+border: 1px solid rgba(130,90,15,0.38);
+}
 .catalog-section {
 flex-grow: 1;
 padding: 15px;
 overflow-y: auto;
 }
-.section-title {
-font-size: 0.72rem;
-color: #3A332B;
-margin: 0 0 12px 0;
-text-transform: uppercase;
-font-family: var(--font-ui);
-font-weight: 400;
-letter-spacing: 2.2px;
+/* --- PESTAÑA LLAVERO --- */
+:root {
+--kc-frame-h: 50px;
+--kc-frame-w: 57.7px;
+}
+.kc-hardware-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 9px 15px;
+background-color: var(--bg-paper);
 border-bottom: 1px solid #ECE5D8;
-padding-bottom: 8px;
+flex-shrink: 0;
+flex-wrap: wrap;
+}
+.kc-workspace {
+flex-basis: 34%;
+min-height: 178px;
+justify-content: flex-start;
+}
+.kc-workspace::before {
+display: none;
+}
+#kc-assembly {
+display: flex;
+align-items: center;
+width: max-content;
+margin: 0 auto;
+padding: 0 32px;
+height: 100%;
+z-index: 2;
+}
+.kc-end {
+display: inline-flex;
+align-items: center;
+flex-shrink: 0;
+position: relative;
+}
+.kc-cap {
+pointer-events: none;
+user-select: none;
+-webkit-user-drag: none;
+flex-shrink: 0;
+z-index: 1;
+filter: drop-shadow(1px 3px 4px rgba(0,0,0,0.22));
+}
+.kc-cap-aro-left {
+height: calc(var(--kc-frame-h) * 2.80);
+width: auto;
+margin-right: -5px;
+}
+.kc-cap-gancho-right {
+height: calc(var(--kc-frame-h) * 1.95);
+width: auto;
+margin-left: -5px;
+}
+.kc-workspace .charm-wrapper {
+width: var(--kc-frame-w);
+height: var(--kc-frame-h);
+z-index: 2;
+}
+#kc-zone {
+display: inline-flex;
+align-items: center;
+min-height: var(--kc-frame-h);
+cursor: grab;
+z-index: 2;
+}
+.kc-hw-link {
+position: relative;
+}
+.kc-hw-link.editing {
+outline: 2px solid var(--primary-orange);
+outline-offset: 3px;
+border-radius: 4px;
+}
+.kc-hw-badge {
+position: absolute;
+bottom: -18px;
+left: 50%;
+transform: translateX(-50%);
+white-space: nowrap;
+font-family: var(--font-ui);
+font-size: 0.54rem;
+font-weight: 500;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+color: #7A7160;
+pointer-events: none;
+transition: color 0.15s ease;
+}
+.kc-hw-link.editing .kc-hw-badge {
+color: var(--primary-orange);
+font-weight: 700;
+}
+.metal-price-hint.editing-hint {
+color: var(--primary-orange);
+font-weight: 600;
 }
 .catalog-grid {
 display: grid;
@@ -268,6 +438,12 @@ background: transparent;
 filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
 display: block;
 transition: transform 0.1s;
+-webkit-user-drag: none;
+user-select: none;
+}
+.charm-source-blank {
+aspect-ratio: 5 / 3;
+object-fit: cover;
 }
 .charm-source:active {
 transform: scale(0.95);
@@ -282,8 +458,14 @@ flex-shrink: 0;
 cursor: pointer;
 filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.2));
 user-select: none;
-touch-action: none;
+-webkit-user-select: none;
+-webkit-touch-callout: none;
+touch-action: manipulation;
 animation: slideIn 0.3s ease-out;
+transition: transform 0.14s ease, filter 0.14s ease;
+}
+.charm-wrapper.settled {
+animation: none;
 }
 @keyframes slideIn {
   from {
@@ -299,9 +481,25 @@ animation: slideIn 0.3s ease-out;
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.sortable-ghost {
-opacity: 0.4;
-transform: scale(0.95);
+.charm-wrapper.sortable-chosen {
+z-index: 30;
+cursor: grabbing;
+touch-action: none;
+animation: none;
+transform: scale(1.13) translateY(-5px);
+filter: drop-shadow(0 8px 14px rgba(0,0,0,0.38));
+}
+.charm-wrapper.sortable-fallback {
+opacity: 0.96 !important;
+z-index: 40;
+cursor: grabbing;
+animation: none;
+filter: drop-shadow(0 10px 18px rgba(0,0,0,0.42));
+}
+.charm-wrapper.sortable-ghost {
+opacity: 0.28;
+transform: scale(0.92);
+filter: none;
 }
 /* --- MICROINTERACCIONES --- */
 .tab-content.active { animation: fadeIn 0.28s ease; }
@@ -350,13 +548,70 @@ pointer-events: none;
 .design-charm {
 cursor: default;
 }
-/* --- CATÁLOGO DE DISEÑOS (pestaña Catálogo) --- */
+/* --- CATÁLOGO DE PRODUCTOS (pestaña Catálogo: Pulseras, Llaveros, Varios) --- */
 #tab-catalogo.active {
+display: flex;
+flex-direction: column;
+overflow: hidden;
+background-color: #FBF7F0;
+}
+.catalog-subbar {
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 12px 16px;
+background-color: var(--bg-paper);
+border-bottom: 1px solid #ECE5D8;
+flex-shrink: 0;
+}
+.catalog-scroll-body {
+flex: 1;
 overflow-y: auto;
 -webkit-overflow-scrolling: touch;
-padding: 28px 24px 46px;
-gap: 0;
-background-color: #FBF7F0;
+padding: 14px 24px 46px;
+}
+.cat-panel {
+display: none;
+}
+.cat-panel.active {
+display: block;
+animation: fadeIn 0.22s ease;
+}
+.kc-catalog-strip .charm-wrapper {
+width: var(--kc-frame-w);
+height: var(--kc-frame-h);
+}
+.kc-catalog-strip .kc-cap {
+pointer-events: none;
+}
+.varios-stage {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 22px 16px 10px;
+background: #F5EFE4;
+border-radius: 12px;
+border: 1px solid #EAE0CF;
+}
+.varios-img {
+max-width: min(78%, 320px);
+max-height: 130px;
+width: auto;
+height: auto;
+object-fit: contain;
+filter: drop-shadow(0 8px 14px rgba(42,36,28,0.22));
+user-select: none;
+-webkit-user-drag: none;
+}
+.varios-desc {
+font-family: var(--font-ui);
+font-size: 0.78rem;
+line-height: 1.5;
+color: #6E6656;
+margin: 14px 0 4px;
+text-align: center;
+max-width: 360px;
 }
 .design-card {
 background: transparent;
@@ -918,11 +1173,15 @@ cursor:pointer;
 <button class="modal-close" onclick="toggleModal()">×</button>
 <div style="font-size: 1.2rem; color: var(--primary-orange); margin-bottom:15px;">Instrucciones</div>
 <div style="font-family:var(--font-ui); font-size:0.9rem; line-height:1.6; text-align: left; padding: 0 10px;">
-1- Personalizá/Seleccioná tu pulsera!<br>
+1- Personalizá/Seleccioná tu pulsera o llavero!<br>
 2- Presiona "Visualizar" para ver el diseño completo<br>
 3- Envía a <a href="https://instagram.com/Satana.IB" target="_blank" style="color: var(--primary-orange); font-weight:bold; text-decoration:none;">@Satana.IB</a> para realizar tu pedido!<br><br>
 <hr style="border:0; border-top:1px solid #ddd; margin: 15px 0;">
-<div style="text-align: center;"> Precio base: <span id="modal-empty-price" style="font-weight:bold;"></span><br> Precio charm: <span id="modal-charm-price" style="font-weight:bold;"></span> </div>
+<div style="text-align: center; font-size: 0.84rem; line-height: 1.7;">
+<div><strong>Plateado:</strong> Dije <span id="modal-charm-price" style="font-weight:bold;"></span> · Liso <span id="modal-empty-price" style="font-weight:bold;"></span></div>
+<div><strong>Dorado:</strong> Dije <span id="modal-gold-charm-price" style="font-weight:bold;"></span> · Liso <span id="modal-gold-empty-price" style="font-weight:bold;"></span></div>
+<div style="margin-top:4px;"><strong>Llavero:</strong> Herraje <span id="modal-kc-hw-price" style="font-weight:bold;"></span> · Diseño en herraje +<span id="modal-kc-extra-price" style="font-weight:bold;"></span></div>
+</div>
 </div>
 <button class="btn-action" onclick="toggleModal()" style="width:100%; margin-top:20px;">OK</button>
 </div>
@@ -984,19 +1243,29 @@ cursor:pointer;
 
 <!-- BARRA DE PESTAÑAS -->
 <div class="tabs-bar">
-<button class="tab-btn active" id="tabbtn-personalizada" onclick="switchTab('personalizada')">Personalizada</button>
+<button class="tab-btn active" id="tabbtn-personalizada" onclick="switchTab('personalizada')">Pulsera</button>
+<button class="tab-btn" id="tabbtn-llavero" onclick="switchTab('llavero')">Llavero</button>
 <button class="tab-btn" id="tabbtn-catalogo" onclick="switchTab('catalogo')">Catálogo</button>
 </div>
 
-<!-- PESTAÑA: PERSONALIZADA (funcionalidad actual, sin cambios) -->
+<!-- PESTAÑA: PULSERA -->
 <div id="tab-personalizada" class="tab-content active">
 <section class="workspace-section" id="scroll-container">
 <div id="bracelet-zone">
 <div class="empty-msg" id="empty-text"><span>Pulsera vacía</span></div>
 </div>
 </section>
-<section class="catalog-section">
+<div class="catalog-toolbar">
+<div class="catalog-toolbar-info">
 <div class="section-title">Dijes</div>
+<span class="metal-price-hint" id="metal-price-hint"></span>
+</div>
+<div class="metal-switch" role="radiogroup" aria-label="Color de charm">
+<button type="button" class="metal-btn active" id="metal-silver" role="radio" aria-checked="true" onclick="setMetal('silver')"><span class="metal-dot silver" aria-hidden="true"></span>Plateado</button>
+<button type="button" class="metal-btn" id="metal-gold" role="radio" aria-checked="false" onclick="setMetal('gold')"><span class="metal-dot gold" aria-hidden="true"></span>Dorado</button>
+</div>
+</div>
+<section class="catalog-section">
 <div class="catalog-grid" id="catalog-container"></div>
 </section>
 <div class="total-bar" id="total-bar">
@@ -1009,9 +1278,75 @@ cursor:pointer;
 </div>
 </div>
 
-<!-- PESTAÑA: CATÁLOGO (nueva - diseños de pulseras predefinidos, solo exhibición) -->
+<!-- PESTAÑA: LLAVERO -->
+<div id="tab-llavero" class="tab-content">
+<div class="kc-hardware-bar">
+<div class="catalog-toolbar-info">
+<div class="section-title">Herraje</div>
+<span class="metal-price-hint" id="kc-hw-price-hint"></span>
+</div>
+<div class="metal-switch" role="radiogroup" aria-label="Tipo de herraje">
+<button type="button" class="metal-btn" id="kc-mode-aro" role="radio" aria-checked="false" onclick="setKeychainMode('aro')">Aro</button>
+<button type="button" class="metal-btn active" id="kc-mode-gancho" role="radio" aria-checked="true" onclick="setKeychainMode('gancho')">Gancho</button>
+<button type="button" class="metal-btn" id="kc-mode-ambos" role="radio" aria-checked="false" onclick="setKeychainMode('ambos')">Aro + Gancho</button>
+</div>
+</div>
+<section class="workspace-section kc-workspace" id="kc-scroll-container">
+<div id="kc-assembly">
+<div class="kc-end" id="kc-end-left" style="display:none;">
+<img id="kc-cap-left" class="kc-cap kc-cap-aro-left" alt="Aro" />
+<div class="charm-wrapper kc-hw-link" id="kc-hw-left" role="button" tabindex="0"></div>
+</div>
+<div id="kc-zone"></div>
+<div class="kc-end" id="kc-end-right">
+<div class="charm-wrapper kc-hw-link" id="kc-hw-right" role="button" tabindex="0"></div>
+<img id="kc-cap-right" class="kc-cap kc-cap-gancho-right" alt="Gancho" />
+</div>
+</div>
+</section>
+<div class="catalog-toolbar">
+<div class="catalog-toolbar-info">
+<div class="section-title">Dijes</div>
+<span class="metal-price-hint" id="kc-metal-price-hint"></span>
+</div>
+<div class="metal-switch" role="radiogroup" aria-label="Color de charm para llavero">
+<button type="button" class="metal-btn active" id="kc-metal-silver" role="radio" aria-checked="true" onclick="setMetal('silver')"><span class="metal-dot silver" aria-hidden="true"></span>Plateado</button>
+<button type="button" class="metal-btn" id="kc-metal-gold" role="radio" aria-checked="false" onclick="setMetal('gold')"><span class="metal-dot gold" aria-hidden="true"></span>Dorado</button>
+</div>
+</div>
+<section class="catalog-section">
+<div class="catalog-grid" id="kc-catalog-container"></div>
+</section>
+<div class="total-bar visible" id="kc-total-bar">
+<span class="total-label">Total</span>
+<span class="total-amount" id="kc-total-price">$0</span>
+</div>
+<div class="footer-actions">
+<button class="btn-clear" id="kc-btn-clear">Limpiar</button>
+<button class="btn-action" id="kc-btn-view">Visualizar</button>
+</div>
+</div>
+
+<!-- PESTAÑA: CATÁLOGO (productos no personalizables: Pulseras, Llaveros y Varios) -->
 <div id="tab-catalogo" class="tab-content">
+<div class="catalog-subbar">
+<div class="metal-switch" role="tablist" aria-label="Categorías del catálogo">
+<button type="button" class="metal-btn active" id="catbtn-pulseras" role="tab" aria-selected="true" onclick="switchCatalogCategory('pulseras')">Pulseras</button>
+<button type="button" class="metal-btn" id="catbtn-llaveros" role="tab" aria-selected="false" onclick="switchCatalogCategory('llaveros')">Llaveros</button>
+<button type="button" class="metal-btn" id="catbtn-varios" role="tab" aria-selected="false" onclick="switchCatalogCategory('varios')">Varios</button>
+</div>
+</div>
+<div class="catalog-scroll-body">
+<div id="cat-pulseras" class="cat-panel active">
 <div id="designs-list"></div>
+</div>
+<div id="cat-llaveros" class="cat-panel">
+<div id="kc-designs-list"></div>
+</div>
+<div id="cat-varios" class="cat-panel">
+<div id="varios-list"></div>
+</div>
+</div>
 </div>
 
 </div>
@@ -1020,6 +1355,142 @@ function getEmptyPrice() {
 if (typeof CONFIG === 'undefined') return 0;
 return CONFIG.emptycharmPrice || CONFIG.charmPrice || 0;
 }
+function getGoldCharmPrice() {
+if (typeof CONFIG === 'undefined') return 0;
+return CONFIG.goldCharmPrice || CONFIG.charmPrice || 0;
+}
+function getGoldEmptyPrice() {
+if (typeof CONFIG === 'undefined') return 0;
+return CONFIG.goldEmptyCharmPrice || CONFIG.goldCharmPrice || getEmptyPrice();
+}
+function getLinkPrice(isSpecial, metal) {
+if (metal === 'gold') return isSpecial ? getGoldEmptyPrice() : getGoldCharmPrice();
+return isSpecial ? getEmptyPrice() : ((typeof CONFIG !== 'undefined' && CONFIG.charmPrice) || 0);
+}
+function getFrameUrl(isSpecial, metal) {
+const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : { DEFAULT: '', FIRST: '' };
+if (metal === 'gold') {
+if (isSpecial && safeFrames.GOLD_FIRST) return safeFrames.GOLD_FIRST;
+if (safeFrames.GOLD_DEFAULT) return safeFrames.GOLD_DEFAULT;
+}
+if (isSpecial && safeFrames.FIRST) return safeFrames.FIRST;
+return safeFrames.DEFAULT;
+}
+let currentMetal = 'silver';
+let currentPreviewKind = 'pulsera';
+let kcZone = null;
+let kcCatalogContainer = null;
+let kcTotalPriceDisplay = null;
+let kcState = { mode: 'gancho', leftCharm: null, rightCharm: null };
+let kcTargetSlot = null; // null | 'left' | 'right'
+let suppressCharmClickUntil = 0;
+function markSuppressCharmClick() {
+suppressCharmClickUntil = Date.now() + 420;
+}
+function createHoldSortable(containerEl, scrollerEl, onReorder) {
+if (typeof Sortable === 'undefined' || !containerEl) return null;
+return new Sortable(containerEl, {
+animation: 180,
+easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+direction: 'horizontal',
+delay: 220,
+delayOnTouchOnly: false,
+touchStartThreshold: 8,
+forceFallback: true,
+fallbackClass: 'sortable-fallback',
+ghostClass: 'sortable-ghost',
+chosenClass: 'sortable-chosen',
+dragClass: 'sortable-drag',
+filter: '.empty-msg',
+scroll: scrollerEl || true,
+scrollSensitivity: 56,
+scrollSpeed: 12,
+onChoose: () => {
+markSuppressCharmClick();
+if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+},
+onStart: () => { markSuppressCharmClick(); },
+onUnchoose: () => { markSuppressCharmClick(); },
+onEnd: () => {
+markSuppressCharmClick();
+if (typeof onReorder === 'function') onReorder();
+}
+});
+}
+function getBlankTileUrl(metal) {
+const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : {};
+if (metal === 'gold' && safeFrames.BLANK_TILE_GOLD) return safeFrames.BLANK_TILE_GOLD;
+if (safeFrames.BLANK_TILE_SILVER) return safeFrames.BLANK_TILE_SILVER;
+return getFrameUrl(true, metal);
+}
+function updateBlankCatalogTiles() {
+const pTile = document.querySelector('#catalog-container [data-blank-tile="1"]');
+if (pTile) {
+const isGold = (currentMetal === 'gold');
+pTile.src = getBlankTileUrl(currentMetal);
+const lbl = isGold ? 'Eslabón vacío dorado' : 'Eslabón vacío plateado';
+pTile.alt = lbl;
+pTile.setAttribute('aria-label', 'Agregar ' + lbl.toLowerCase());
+}
+const kcTile = document.querySelector('#kc-catalog-container [data-blank-tile="1"]');
+if (kcTile) {
+const effectiveMetal = kcTargetSlot ? 'silver' : currentMetal;
+const isGold = (effectiveMetal === 'gold');
+kcTile.src = getBlankTileUrl(effectiveMetal);
+const lbl = isGold ? 'Eslabón vacío dorado' : 'Eslabón vacío plateado';
+kcTile.alt = lbl;
+kcTile.setAttribute('aria-label', kcTargetSlot ? 'Dejar eslabón del herraje vacío' : ('Agregar ' + lbl.toLowerCase() + ' al llavero'));
+}
+}
+function getKeychainHwPrice() {
+if (typeof CONFIG === 'undefined') return 2800;
+return CONFIG.keychainHardwarePrice || 2800;
+}
+function getKeychainCustomExtra() {
+if (typeof CONFIG === 'undefined') return 1200;
+return CONFIG.keychainHardwareCustomExtra || 1200;
+}
+function updateMetalHints() {
+if (typeof CONFIG === 'undefined') return;
+const cur = CONFIG.currency || '$';
+const cp = getLinkPrice(false, currentMetal);
+const ep = getLinkPrice(true, currentMetal);
+const baseText = `${cur}${cp.toLocaleString()} · liso ${cur}${ep.toLocaleString()}`;
+const hint = document.getElementById('metal-price-hint');
+if (hint) hint.textContent = baseText;
+const kcHint = document.getElementById('kc-metal-price-hint');
+if (kcHint) {
+if (kcTargetSlot) {
+kcHint.textContent = `Elegí diseño para herraje (+${cur}${getKeychainCustomExtra().toLocaleString()})`;
+kcHint.classList.add('editing-hint');
+} else {
+kcHint.textContent = baseText;
+kcHint.classList.remove('editing-hint');
+}
+}
+updateBlankCatalogTiles();
+}
+function setMetal(metal) {
+currentMetal = (metal === 'gold') ? 'gold' : 'silver';
+['metal-silver', 'kc-metal-silver'].forEach(id => {
+const b = document.getElementById(id);
+if (b) {
+b.classList.toggle('active', currentMetal === 'silver');
+b.setAttribute('aria-checked', currentMetal === 'silver' ? 'true' : 'false');
+}
+});
+['metal-gold', 'kc-metal-gold'].forEach(id => {
+const b = document.getElementById(id);
+if (b) {
+b.classList.toggle('active', currentMetal === 'gold');
+b.setAttribute('aria-checked', currentMetal === 'gold' ? 'true' : 'false');
+}
+});
+updateMetalHints();
+updateBlankCatalogTiles();
+try { localStorage.setItem('satana_metal', currentMetal); } catch (e) {}
+}
+window.setMetal = setMetal;
 let zone, catalogContainer, totalPriceDisplay;
 let currentCanvas = null;
 let currentCanvasRotated = null;
@@ -1038,34 +1509,47 @@ logoImg.style.display = "block";
 }
 const emptyP = getEmptyPrice();
 const charmP = CONFIG.charmPrice || 0;
+const goldEmptyP = getGoldEmptyPrice();
+const goldCharmP = getGoldCharmPrice();
 const cur = CONFIG.currency || '$';
 const modalEmpty = document.getElementById('modal-empty-price');
 const modalCharm = document.getElementById('modal-charm-price');
-if(modalEmpty) modalEmpty.innerText = `${cur}${emptyP}`;
-if(modalCharm) modalCharm.innerText = `${cur}${charmP}`;
+const modalGoldEmpty = document.getElementById('modal-gold-empty-price');
+const modalGoldCharm = document.getElementById('modal-gold-charm-price');
+const modalKcHw = document.getElementById('modal-kc-hw-price');
+const modalKcExtra = document.getElementById('modal-kc-extra-price');
+if(modalEmpty) modalEmpty.innerText = `${cur}${emptyP.toLocaleString()}`;
+if(modalCharm) modalCharm.innerText = `${cur}${charmP.toLocaleString()}`;
+if(modalGoldEmpty) modalGoldEmpty.innerText = `${cur}${goldEmptyP.toLocaleString()}`;
+if(modalGoldCharm) modalGoldCharm.innerText = `${cur}${goldCharmP.toLocaleString()}`;
+if(modalKcHw) modalKcHw.innerText = `${cur}${getKeychainHwPrice().toLocaleString()}`;
+if(modalKcExtra) modalKcExtra.innerText = `${cur}${getKeychainCustomExtra().toLocaleString()}`;
+let savedMetal = 'silver';
+try { savedMetal = localStorage.getItem('satana_metal') || 'silver'; } catch (e) {}
+setMetal(savedMetal);
 const root = document.documentElement;
 const h = 65;
+const kcH = 50;
 const r = CONFIG.render.frameWidth / CONFIG.render.frameHeight;
 root.style.setProperty('--frame-h', `${h}px`);
 root.style.setProperty('--frame-w', `${h * r}px`);
+root.style.setProperty('--kc-frame-h', `${kcH}px`);
+root.style.setProperty('--kc-frame-w', `${kcH * r}px`);
 root.style.setProperty('--inner-w', `${CONFIG.render.scaleX * 100}%`);
 root.style.setProperty('--inner-h', `${CONFIG.render.scaleY * 100}%`);
 root.style.setProperty('--inner-left', `${(0.5 + CONFIG.render.moveX) * 100}%`);
 root.style.setProperty('--inner-top', `${(0.5 + CONFIG.render.moveY) * 100}%`);
-if (typeof Sortable !== 'undefined') {
-new Sortable(zone, {
-animation: 150,
-ghostClass: 'sortable-ghost',
-filter: '.empty-msg',
-onEnd: () => { updateTotal(); saveBracelet(); }
+createHoldSortable(zone, document.getElementById('scroll-container'), () => {
+updateTotal();
+saveBracelet();
 });
-}
 // Compartir solo tiene sentido con Web Share (móvil): en desktop lo ocultamos.
 if (!navigator.share) {
 const btnShareModal = document.getElementById('btn-share-modal');
 if(btnShareModal) btnShareModal.style.display = 'none';
 }
 initCatalog();
+initKeychain();
 initDesignsCatalog();
 restoreBracelet();
 updateTotal();
@@ -1110,15 +1594,25 @@ function initCatalog() {
 if (typeof CHARMS_DB === 'undefined' || !catalogContainer) return;
 const fragment = document.createDocumentFragment();
 CHARMS_DB.forEach((charm, index) => {
+const isSpecial = (index === 0);
 const img = document.createElement('img');
+img.draggable = false;
+if (isSpecial) {
+img.src = getBlankTileUrl(currentMetal);
+img.className = 'charm-source charm-source-blank';
+img.dataset.blankTile = '1';
+const lbl = (currentMetal === 'gold') ? 'Eslabón vacío dorado' : 'Eslabón vacío plateado';
+img.alt = lbl;
+img.setAttribute('aria-label', 'Agregar ' + lbl.toLowerCase());
+} else {
 img.src = charm.src;
 img.className = 'charm-source';
 img.loading = "lazy";
 img.alt = 'Dije ' + (charm.nombre || '');
+img.setAttribute('aria-label', 'Agregar dije ' + (charm.nombre || ''));
+}
 img.setAttribute('role', 'button');
 img.tabIndex = 0;
-img.setAttribute('aria-label', 'Agregar dije ' + (charm.nombre || ''));
-const isSpecial = (index === 0);
 const add = () => addCharm(charm, isSpecial);
 img.onclick = add;
 img.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); add(); } };
@@ -1132,27 +1626,34 @@ function findCharmByCode(code) {
 if (typeof CHARMS_DB === 'undefined') return null;
 return CHARMS_DB.find(c => String(c.nombre) === String(code)) || null;
 }
-// Crea el eslabón (charm-wrapper) con su imagen, marco y acción de eliminar.
-function createCharmWrapper(charmObj, isSpecialType) {
+// Crea el eslabón (charm-wrapper) con su imagen, marco (plateado o dorado) y acción de eliminar.
+function createCharmWrapper(charmObj, isSpecialType, metal) {
+const m = (metal === 'gold') ? 'gold' : 'silver';
 const wrapper = document.createElement('div');
 wrapper.className = 'charm-wrapper';
-wrapper.dataset.price = isSpecialType ? getEmptyPrice() : CONFIG.charmPrice;
+wrapper.dataset.metal = m;
+wrapper.dataset.price = getLinkPrice(isSpecialType, m);
 wrapper.dataset.name = (charmObj && charmObj.nombre != null) ? String(charmObj.nombre) : '';
 if (isSpecialType) wrapper.dataset.type = "special";
-const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : { DEFAULT: '', FIRST: '' };
-let frameUrl = safeFrames.DEFAULT;
-if (isSpecialType && safeFrames.FIRST) frameUrl = safeFrames.FIRST;
-wrapper.innerHTML = `<img src="${charmObj.src}" class="charm-img-layer" alt="Dije ${wrapper.dataset.name}"><div class="frame-layer" style="background-image: url('${frameUrl}')"></div>`;
+const frameUrl = getFrameUrl(isSpecialType, m);
+const metalText = (m === 'gold') ? 'dorado' : 'plateado';
+const pieceText = isSpecialType ? 'eslabón liso' : ('dije ' + wrapper.dataset.name);
+const imgStyle = isSpecialType ? ' style="display:none;"' : '';
+wrapper.innerHTML = `<img src="${charmObj.src}" class="charm-img-layer" draggable="false" alt="${pieceText} ${metalText}"${imgStyle}><div class="frame-layer" style="background-image: url('${frameUrl}')"></div>`;
 wrapper.setAttribute('role', 'button');
-wrapper.setAttribute('aria-label', 'Quitar dije ' + wrapper.dataset.name);
-wrapper.title = 'Tocá para quitar';
-wrapper.onclick = function() { removeCharm(wrapper); };
+wrapper.setAttribute('aria-label', `${pieceText} ${metalText}: tocá para quitar o mantené presionado para mover`);
+wrapper.title = 'Tocá para quitar · Mantené presionado para mover';
+wrapper.addEventListener('animationend', () => wrapper.classList.add('settled'), { once: true });
+wrapper.onclick = function() {
+if (Date.now() < suppressCharmClickUntil) return;
+removeCharm(wrapper);
+};
 return wrapper;
 }
 function addCharm(charmObj, isSpecialType) {
 const emptyText = document.getElementById('empty-text');
 if(emptyText) emptyText.style.display = 'none';
-const wrapper = createCharmWrapper(charmObj, isSpecialType);
+const wrapper = createCharmWrapper(charmObj, isSpecialType, currentMetal);
 zone.appendChild(wrapper);
 updateTotal();
 saveBracelet();
@@ -1167,6 +1668,7 @@ scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
 function removeCharm(wrapper) {
 const code = wrapper.dataset.name;
 const special = wrapper.dataset.type === 'special';
+const metal = wrapper.dataset.metal || 'silver';
 const index = Array.from(zone.querySelectorAll('.charm-wrapper')).indexOf(wrapper);
 wrapper.style.opacity = '0';
 wrapper.style.transform = 'scale(0.8)';
@@ -1181,7 +1683,7 @@ const charm = findCharmByCode(code);
 if (!charm) return;
 const emptyText = document.getElementById('empty-text');
 if (emptyText) emptyText.style.display = 'none';
-const w = createCharmWrapper(charm, special);
+const w = createCharmWrapper(charm, special, metal);
 const cur = zone.querySelectorAll('.charm-wrapper');
 if (index >= cur.length || index < 0) zone.appendChild(w);
 else zone.insertBefore(w, cur[index]);
@@ -1193,7 +1695,7 @@ saveBracelet();
 function saveBracelet() {
 try {
 const arr = Array.from(zone.querySelectorAll('.charm-wrapper'))
-.map(w => ({ c: w.dataset.name, s: w.dataset.type === 'special' }));
+.map(w => ({ c: w.dataset.name, s: w.dataset.type === 'special', m: w.dataset.metal || 'silver' }));
 localStorage.setItem('satana_bracelet', JSON.stringify(arr));
 } catch (e) {}
 }
@@ -1205,7 +1707,7 @@ const emptyText = document.getElementById('empty-text');
 if (emptyText) emptyText.style.display = 'none';
 arr.forEach(item => {
 const charm = findCharmByCode(item && item.c);
-if (charm) zone.appendChild(createCharmWrapper(charm, !!(item && item.s)));
+if (charm) zone.appendChild(createCharmWrapper(charm, !!(item && item.s), (item && item.m) || 'silver'));
 });
 updateTotal();
 }
@@ -1240,24 +1742,412 @@ if(bClear) bClear.disabled = empty;
 // ==========================================
 function switchTab(tab) {
 const isPersonal = tab === 'personalizada';
+const isLlavero = tab === 'llavero';
+const isCatalogo = tab === 'catalogo';
 const tabPersonal = document.getElementById('tab-personalizada');
+const tabLlavero = document.getElementById('tab-llavero');
 const tabCatalogo = document.getElementById('tab-catalogo');
 const btnPersonal = document.getElementById('tabbtn-personalizada');
+const btnLlavero = document.getElementById('tabbtn-llavero');
 const btnCatalogo = document.getElementById('tabbtn-catalogo');
 if(tabPersonal) tabPersonal.classList.toggle('active', isPersonal);
-if(tabCatalogo) tabCatalogo.classList.toggle('active', !isPersonal);
+if(tabLlavero) tabLlavero.classList.toggle('active', isLlavero);
+if(tabCatalogo) tabCatalogo.classList.toggle('active', isCatalogo);
 if(btnPersonal) btnPersonal.classList.toggle('active', isPersonal);
-if(btnCatalogo) btnCatalogo.classList.toggle('active', !isPersonal);
-// Al mostrar el catálogo, los strips recién ahora tienen ancho: recalcular fundido.
-if(!isPersonal) {
+if(btnLlavero) btnLlavero.classList.toggle('active', isLlavero);
+if(btnCatalogo) btnCatalogo.classList.toggle('active', isCatalogo);
+if(isPersonal) {
+requestAnimationFrame(updateBraceletFade);
+} else if(isLlavero) {
+requestAnimationFrame(updateKeychainFade);
+} else if(isCatalogo) {
 requestAnimationFrame(() => {
-document.querySelectorAll('#designs-list .design-strip').forEach(s => updateStripFade(s));
+document.querySelectorAll('#tab-catalogo .design-strip').forEach(s => updateStripFade(s));
 });
 }
 }
 window.switchTab = switchTab;
+function switchCatalogCategory(cat) {
+if (cat !== 'pulseras' && cat !== 'llaveros' && cat !== 'varios') cat = 'pulseras';
+['pulseras', 'llaveros', 'varios'].forEach(c => {
+const panel = document.getElementById('cat-' + c);
+const btn = document.getElementById('catbtn-' + c);
+const active = (c === cat);
+if (panel) panel.classList.toggle('active', active);
+if (btn) {
+btn.classList.toggle('active', active);
+btn.setAttribute('aria-selected', active ? 'true' : 'false');
+}
+});
+requestAnimationFrame(() => {
+document.querySelectorAll('#tab-catalogo .design-strip').forEach(s => updateStripFade(s));
+});
+}
+window.switchCatalogCategory = switchCatalogCategory;
+
+// ==========================================
+// 🔑 LLAVERO PERSONALIZABLE
+// ==========================================
+function updateKeychainFade() {
+const sc = document.getElementById('kc-scroll-container');
+if (!sc) return;
+const F = 38;
+const max = sc.scrollWidth - sc.clientWidth;
+if (max <= 1) {
+sc.style.setProperty('--fade-left', '0px');
+sc.style.setProperty('--fade-right', '0px');
+return;
+}
+const x = sc.scrollLeft;
+sc.style.setProperty('--fade-left', (x > 2 ? F : 0) + 'px');
+sc.style.setProperty('--fade-right', (x < max - 2 ? F : 0) + 'px');
+}
+function renderKeychainHwSlot(slot) {
+const el = document.getElementById(slot === 'left' ? 'kc-hw-left' : 'kc-hw-right');
+if (!el) return;
+const code = (slot === 'left') ? kcState.leftCharm : kcState.rightCharm;
+const charm = code ? findCharmByCode(code) : null;
+const isEditing = (kcTargetSlot === slot);
+el.classList.toggle('editing', isEditing);
+const cur = (typeof CONFIG !== 'undefined' && CONFIG.currency) ? CONFIG.currency : '$';
+if (charm) {
+const frameUrl = getFrameUrl(false, 'silver');
+const badgeText = isEditing ? 'Elegí abajo' : `+${cur}${getKeychainCustomExtra().toLocaleString()}`;
+el.innerHTML = `<img src="${charm.src}" class="charm-img-layer" alt="Herraje con dije ${charm.nombre}"><div class="frame-layer" style="background-image: url('${frameUrl}')"></div><span class="kc-hw-badge">${badgeText}</span>`;
+el.title = 'Tocá para quitar el diseño del herraje';
+el.setAttribute('aria-label', `Quitar diseño ${charm.nombre} del herraje`);
+} else {
+const frameUrl = getFrameUrl(true, 'silver');
+const fallbackSrc = (typeof CHARMS_DB !== 'undefined' && CHARMS_DB[0]) ? CHARMS_DB[0].src : '';
+const badgeText = isEditing ? 'Elegí abajo' : '+ diseño';
+el.innerHTML = `<img src="${fallbackSrc}" class="charm-img-layer" alt="Eslabón del herraje liso"><div class="frame-layer" style="background-image: url('${frameUrl}')"></div><span class="kc-hw-badge">${badgeText}</span>`;
+el.title = 'Tocá para personalizar el eslabón del herraje';
+el.setAttribute('aria-label', 'Personalizar eslabón del herraje');
+}
+}
+function setKeychainTargetSlot(slot) {
+kcTargetSlot = (kcTargetSlot === slot) ? null : slot;
+renderKeychainHwSlot('left');
+renderKeychainHwSlot('right');
+updateMetalHints();
+updateBlankCatalogTiles();
+}
+function onKeychainHwClick(slot) {
+const currentCode = (slot === 'left') ? kcState.leftCharm : kcState.rightCharm;
+if (kcTargetSlot === slot) {
+setKeychainTargetSlot(null);
+return;
+}
+if (currentCode) {
+const prevCode = currentCode;
+if (slot === 'left') kcState.leftCharm = null;
+else kcState.rightCharm = null;
+kcTargetSlot = null;
+renderKeychainHwSlot(slot);
+updateMetalHints();
+updateKeychainTotal();
+saveKeychain();
+showToast('Diseño del herraje quitado', { actionText: 'Deshacer', onAction: () => {
+if (slot === 'left') kcState.leftCharm = prevCode;
+else kcState.rightCharm = prevCode;
+renderKeychainHwSlot(slot);
+updateKeychainTotal();
+saveKeychain();
+}});
+} else {
+setKeychainTargetSlot(slot);
+}
+}
+function setKeychainMode(mode) {
+if (mode !== 'aro' && mode !== 'gancho' && mode !== 'ambos') mode = 'gancho';
+kcState.mode = mode;
+const hasAroLeft = (mode === 'aro' || mode === 'ambos');
+const hasGanchoRight = (mode === 'gancho' || mode === 'ambos');
+if (!hasAroLeft && kcTargetSlot === 'left') kcTargetSlot = null;
+if (!hasGanchoRight && kcTargetSlot === 'right') kcTargetSlot = null;
+['aro', 'gancho', 'ambos'].forEach(m => {
+const btn = document.getElementById('kc-mode-' + m);
+if (btn) {
+btn.classList.toggle('active', m === mode);
+btn.setAttribute('aria-checked', m === mode ? 'true' : 'false');
+}
+});
+const caps = (typeof KEYCHAIN_CAPS !== 'undefined') ? KEYCHAIN_CAPS : { ARO_LEFT: '', GANCHO_RIGHT: '' };
+const leftEnd = document.getElementById('kc-end-left');
+const leftCap = document.getElementById('kc-cap-left');
+const rightEnd = document.getElementById('kc-end-right');
+const rightCap = document.getElementById('kc-cap-right');
+if (leftCap && caps.ARO_LEFT) leftCap.src = caps.ARO_LEFT;
+if (rightCap && caps.GANCHO_RIGHT) rightCap.src = caps.GANCHO_RIGHT;
+if (leftEnd) leftEnd.style.display = hasAroLeft ? 'inline-flex' : 'none';
+if (rightEnd) rightEnd.style.display = hasGanchoRight ? 'inline-flex' : 'none';
+const hwHint = document.getElementById('kc-hw-price-hint');
+if (hwHint && typeof CONFIG !== 'undefined') {
+const cur = CONFIG.currency || '$';
+const baseHw = ((hasAroLeft ? 1 : 0) + (hasGanchoRight ? 1 : 0)) * getKeychainHwPrice();
+hwHint.textContent = `${cur}${baseHw.toLocaleString()} · diseño +${cur}${getKeychainCustomExtra().toLocaleString()}`;
+}
+renderKeychainHwSlot('left');
+renderKeychainHwSlot('right');
+updateMetalHints();
+updateKeychainTotal();
+saveKeychain();
+requestAnimationFrame(updateKeychainFade);
+}
+window.setKeychainMode = setKeychainMode;
+function createKeychainCharmWrapper(charmObj, isSpecialType, metal) {
+const m = (metal === 'gold') ? 'gold' : 'silver';
+const wrapper = document.createElement('div');
+wrapper.className = 'charm-wrapper';
+wrapper.dataset.metal = m;
+wrapper.dataset.price = getLinkPrice(isSpecialType, m);
+wrapper.dataset.name = (charmObj && charmObj.nombre != null) ? String(charmObj.nombre) : '';
+if (isSpecialType) wrapper.dataset.type = "special";
+const frameUrl = getFrameUrl(isSpecialType, m);
+const metalText = (m === 'gold') ? 'dorado' : 'plateado';
+const pieceText = isSpecialType ? 'eslabón liso' : ('dije ' + wrapper.dataset.name);
+const imgStyle = isSpecialType ? ' style="display:none;"' : '';
+wrapper.innerHTML = `<img src="${charmObj.src}" class="charm-img-layer" draggable="false" alt="${pieceText} ${metalText}"${imgStyle}><div class="frame-layer" style="background-image: url('${frameUrl}')"></div>`;
+wrapper.setAttribute('role', 'button');
+wrapper.setAttribute('aria-label', `${pieceText} ${metalText}: tocá para quitar o mantené presionado para mover`);
+wrapper.title = 'Tocá para quitar · Mantené presionado para mover';
+wrapper.addEventListener('animationend', () => wrapper.classList.add('settled'), { once: true });
+wrapper.onclick = function() {
+if (Date.now() < suppressCharmClickUntil) return;
+removeKeychainCharm(wrapper);
+};
+return wrapper;
+}
+function onKeychainCatalogTap(charmObj, isSpecialType) {
+if (kcTargetSlot) {
+const slot = kcTargetSlot;
+kcTargetSlot = null;
+if (isSpecialType) {
+if (slot === 'left') kcState.leftCharm = null;
+else kcState.rightCharm = null;
+} else {
+const code = String(charmObj.nombre || '');
+if (slot === 'left') kcState.leftCharm = code;
+else kcState.rightCharm = code;
+}
+renderKeychainHwSlot('left');
+renderKeychainHwSlot('right');
+updateMetalHints();
+updateBlankCatalogTiles();
+updateKeychainTotal();
+saveKeychain();
+return;
+}
+if (!kcZone) return;
+const wrapper = createKeychainCharmWrapper(charmObj, isSpecialType, currentMetal);
+kcZone.appendChild(wrapper);
+updateKeychainTotal();
+saveKeychain();
+setTimeout(() => {
+const scroller = document.getElementById('kc-scroll-container');
+if (scroller) scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
+}, 50);
+}
+function removeKeychainCharm(wrapper) {
+if (!kcZone) return;
+const code = wrapper.dataset.name;
+const special = wrapper.dataset.type === 'special';
+const metal = wrapper.dataset.metal || 'silver';
+const index = Array.from(kcZone.querySelectorAll('.charm-wrapper')).indexOf(wrapper);
+wrapper.style.opacity = '0';
+wrapper.style.transform = 'scale(0.8)';
+setTimeout(() => {
+wrapper.remove();
+updateKeychainTotal();
+saveKeychain();
+}, 150);
+showToast('Dije quitado', { actionText: 'Deshacer', onAction: () => {
+const charm = findCharmByCode(code);
+if (!charm) return;
+const w = createKeychainCharmWrapper(charm, special, metal);
+const cur = kcZone.querySelectorAll('.charm-wrapper');
+if (index >= cur.length || index < 0) kcZone.appendChild(w);
+else kcZone.insertBefore(w, cur[index]);
+updateKeychainTotal();
+saveKeychain();
+}});
+}
+function getKeychainTotal() {
+const hwPrice = getKeychainHwPrice();
+const extraP = getKeychainCustomExtra();
+const hasAroLeft = (kcState.mode === 'aro' || kcState.mode === 'ambos');
+const hasGanchoRight = (kcState.mode === 'gancho' || kcState.mode === 'ambos');
+let total = 0;
+if (hasAroLeft) total += hwPrice + (kcState.leftCharm ? extraP : 0);
+if (hasGanchoRight) total += hwPrice + (kcState.rightCharm ? extraP : 0);
+if (kcZone) {
+kcZone.querySelectorAll('.charm-wrapper').forEach(el => {
+const p = parseFloat(el.dataset.price);
+if (!isNaN(p)) total += p;
+});
+}
+return total;
+}
+function updateKeychainTotal() {
+const total = getKeychainTotal();
+if (kcTotalPriceDisplay && typeof CONFIG !== 'undefined') {
+kcTotalPriceDisplay.innerText = `${CONFIG.currency || '$'}${total.toLocaleString()}`;
+}
+const hasMiddle = kcZone && kcZone.querySelectorAll('.charm-wrapper').length > 0;
+const hasAroLeft = (kcState.mode === 'aro' || kcState.mode === 'ambos');
+const hasGanchoRight = (kcState.mode === 'gancho' || kcState.mode === 'ambos');
+const hasCustomHw = !!((hasAroLeft && kcState.leftCharm) || (hasGanchoRight && kcState.rightCharm));
+const btnClear = document.getElementById('kc-btn-clear');
+if (btnClear) btnClear.disabled = !(hasMiddle || hasCustomHw);
+}
+function saveKeychain() {
+try {
+const items = kcZone ? Array.from(kcZone.querySelectorAll('.charm-wrapper')).map(w => ({
+c: w.dataset.name,
+s: w.dataset.type === 'special',
+m: w.dataset.metal || 'silver'
+})) : [];
+localStorage.setItem('satana_keychain', JSON.stringify({
+mode: kcState.mode,
+leftCharm: kcState.leftCharm,
+rightCharm: kcState.rightCharm,
+items
+}));
+} catch (e) {}
+}
+function restoreKeychain() {
+let data = null;
+try { data = JSON.parse(localStorage.getItem('satana_keychain') || 'null'); } catch (e) { data = null; }
+if (data && typeof data === 'object') {
+kcState.leftCharm = data.leftCharm || null;
+kcState.rightCharm = data.rightCharm || null;
+if (Array.isArray(data.items) && kcZone) {
+data.items.forEach(item => {
+const charm = findCharmByCode(item && item.c);
+if (charm) kcZone.appendChild(createKeychainCharmWrapper(charm, !!(item && item.s), (item && item.m) || 'silver'));
+});
+}
+setKeychainMode(data.mode || 'gancho');
+} else {
+setKeychainMode('gancho');
+}
+}
+function initKeychain() {
+kcZone = document.getElementById('kc-zone');
+kcCatalogContainer = document.getElementById('kc-catalog-container');
+kcTotalPriceDisplay = document.getElementById('kc-total-price');
+const leftEl = document.getElementById('kc-hw-left');
+const rightEl = document.getElementById('kc-hw-right');
+if (leftEl) {
+leftEl.onclick = () => onKeychainHwClick('left');
+leftEl.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onKeychainHwClick('left'); } };
+}
+if (rightEl) {
+rightEl.onclick = () => onKeychainHwClick('right');
+rightEl.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onKeychainHwClick('right'); } };
+}
+createHoldSortable(kcZone, document.getElementById('kc-scroll-container'), () => {
+updateKeychainTotal();
+saveKeychain();
+});
+if (typeof CHARMS_DB !== 'undefined' && kcCatalogContainer) {
+const fragment = document.createDocumentFragment();
+CHARMS_DB.forEach((charm, index) => {
+const isSpecial = (index === 0);
+const img = document.createElement('img');
+img.draggable = false;
+if (isSpecial) {
+img.src = getBlankTileUrl(currentMetal);
+img.className = 'charm-source charm-source-blank';
+img.dataset.blankTile = '1';
+const lbl = (currentMetal === 'gold') ? 'Eslabón vacío dorado' : 'Eslabón vacío plateado';
+img.alt = lbl;
+img.setAttribute('aria-label', 'Agregar ' + lbl.toLowerCase() + ' al llavero');
+} else {
+img.src = charm.src;
+img.className = 'charm-source';
+img.loading = 'lazy';
+img.alt = 'Dije ' + (charm.nombre || '');
+img.setAttribute('aria-label', 'Agregar dije ' + (charm.nombre || '') + ' al llavero');
+}
+img.setAttribute('role', 'button');
+img.tabIndex = 0;
+const tap = () => onKeychainCatalogTap(charm, isSpecial);
+img.onclick = tap;
+img.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } };
+fragment.appendChild(img);
+});
+kcCatalogContainer.appendChild(fragment);
+}
+const sc = document.getElementById('kc-scroll-container');
+if (sc) {
+sc.addEventListener('scroll', () => updateKeychainFade(), { passive: true });
+window.addEventListener('resize', () => updateKeychainFade());
+if (kcZone) new MutationObserver(() => requestAnimationFrame(updateKeychainFade)).observe(kcZone, { childList: true });
+}
+const btnClear = document.getElementById('kc-btn-clear');
+if (btnClear) {
+btnClear.onclick = () => {
+const wrappers = kcZone ? Array.from(kcZone.querySelectorAll('.charm-wrapper')) : [];
+const hasAroLeft = (kcState.mode === 'aro' || kcState.mode === 'ambos');
+const hasGanchoRight = (kcState.mode === 'gancho' || kcState.mode === 'ambos');
+if (!wrappers.length && !(hasAroLeft && kcState.leftCharm) && !(hasGanchoRight && kcState.rightCharm)) return;
+const snap = {
+leftCharm: kcState.leftCharm,
+rightCharm: kcState.rightCharm,
+items: wrappers.map(w => ({ c: w.dataset.name, s: w.dataset.type === 'special', m: w.dataset.metal || 'silver' }))
+};
+kcState.leftCharm = null;
+kcState.rightCharm = null;
+kcTargetSlot = null;
+if (kcZone) kcZone.innerHTML = '';
+renderKeychainHwSlot('left');
+renderKeychainHwSlot('right');
+updateMetalHints();
+updateKeychainTotal();
+saveKeychain();
+showToast('Llavero vaciado', { actionText: 'Deshacer', onAction: () => {
+kcState.leftCharm = snap.leftCharm;
+kcState.rightCharm = snap.rightCharm;
+if (kcZone) {
+snap.items.forEach(it => {
+const ch = findCharmByCode(it.c);
+if (ch) kcZone.appendChild(createKeychainCharmWrapper(ch, it.s, it.m));
+});
+}
+renderKeychainHwSlot('left');
+renderKeychainHwSlot('right');
+updateKeychainTotal();
+saveKeychain();
+}});
+};
+}
+const btnView = document.getElementById('kc-btn-view');
+if (btnView) {
+btnView.onclick = async function() {
+const btn = this;
+const oldText = btn.innerText;
+btn.innerText = 'Cargando...';
+btn.disabled = true;
+try {
+const canvas = await generateKeychainCanvas();
+if (canvas) {
+currentPreviewKind = 'llavero';
+openViewModal(canvas);
+}
+} catch (e) {
+console.error(e);
+alert('Error al procesar el diseño. Por favor, inténtalo de nuevo.');
+} finally {
+btn.innerText = oldText;
+btn.disabled = false;
+}
+};
+}
+restoreKeychain();
+}
 window.addEventListener('resize', () => {
-document.querySelectorAll('#designs-list .design-strip').forEach(s => updateStripFade(s));
+document.querySelectorAll('#tab-catalogo .design-strip').forEach(s => updateStripFade(s));
 });
 // ==========================================
 // 🖐️ DRAG-SCROLL HORIZONTAL (para tiras del catálogo)
@@ -1306,28 +2196,213 @@ el.addEventListener('pointercancel', stopDrag);
 el.addEventListener('pointerleave', stopDrag);
 }
 // ==========================================
-// 📖 CATÁLOGO DE DISEÑOS (pestaña Catálogo, solo exhibición)
+// 📖 CATÁLOGO DE PRODUCTOS (Pulseras, Llaveros y Varios — solo exhibición/elección)
 // ==========================================
-function createStaticCharmWrapper(charmObj, isSpecial) {
+function createStaticCharmWrapper(charmObj, isSpecial, metal) {
 const wrapper = document.createElement('div');
 wrapper.className = 'charm-wrapper design-charm';
-const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : { DEFAULT: '', FIRST: '' };
-let frameUrl = safeFrames.DEFAULT;
-if (isSpecial && safeFrames.FIRST) frameUrl = safeFrames.FIRST;
-wrapper.innerHTML = `<img src="${charmObj.src}" class="charm-img-layer" draggable="false"><div class="frame-layer" style="background-image: url('${frameUrl}')"></div>`;
+const frameUrl = getFrameUrl(!!isSpecial, metal || 'silver');
+const src = (charmObj && charmObj.src) ? charmObj.src : ((typeof CHARMS_DB !== 'undefined' && CHARMS_DB[0]) ? CHARMS_DB[0].src : '');
+const imgStyle = isSpecial ? ' style="display:none;"' : '';
+wrapper.innerHTML = `<img src="${src}" class="charm-img-layer" draggable="false" alt=""${imgStyle}><div class="frame-layer" style="background-image: url('${frameUrl}')"></div>`;
 return wrapper;
 }
-function initDesignsCatalog() {
-const container = document.getElementById('designs-list');
-if (!container || typeof DESIGNS_DB === 'undefined' || DESIGNS_DB.length === 0) return;
+function createCatalogBuyButton(cur, price, onClick) {
+const buyBtn = document.createElement('button');
+buyBtn.type = 'button';
+buyBtn.className = 'design-buy';
+buyBtn.innerHTML = `<svg class="ig" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span class="pedir">Pedir</span><span class="price">${cur}${price.toLocaleString()}</span>`;
+buyBtn.onclick = onClick;
+return buyBtn;
+}
+function calcCatalogKeychainPrice(kc) {
+const hwPrice = getKeychainHwPrice();
+const extraP = getKeychainCustomExtra();
+const hasAroLeft = (kc.mode === 'aro' || kc.mode === 'ambos');
+const hasGanchoRight = (kc.mode === 'gancho' || kc.mode === 'ambos');
+let total = 0;
+if (hasAroLeft) total += hwPrice + (kc.leftCharm ? extraP : 0);
+if (hasGanchoRight) total += hwPrice + (kc.rightCharm ? extraP : 0);
+(kc.items || []).forEach(it => {
+total += getLinkPrice(!!it.s, it.m || 'silver');
+});
+return total;
+}
+function initKeychainsCatalog() {
+const container = document.getElementById('kc-designs-list');
+if (!container || typeof CATALOG_KEYCHAINS === 'undefined' || !CATALOG_KEYCHAINS.length) return;
 const cur = CONFIG.currency || '$';
-const charmP = CONFIG.charmPrice || 0;
-const emptyP = getEmptyPrice();
+const caps = (typeof KEYCHAIN_CAPS !== 'undefined') ? KEYCHAIN_CAPS : { ARO_LEFT: '', GANCHO_RIGHT: '' };
 const fragment = document.createDocumentFragment();
+CATALOG_KEYCHAINS.forEach(kc => {
+const price = calcCatalogKeychainPrice(kc);
+const hasAroLeft = (kc.mode === 'aro' || kc.mode === 'ambos');
+const hasGanchoRight = (kc.mode === 'gancho' || kc.mode === 'ambos');
+const hwLabel = (hasAroLeft && hasGanchoRight) ? 'Aro + Gancho' : (hasAroLeft ? 'Aro' : 'Gancho');
+
+const card = document.createElement('div');
+card.className = 'design-card';
+
+const header = document.createElement('div');
+header.className = 'design-card-header';
+const titleEl = document.createElement('span');
+titleEl.className = 'design-title';
+titleEl.textContent = kc.nombre || 'Llavero';
+const buyBtn = createCatalogBuyButton(cur, price, () => startOrder({
+    copyText: buildKeychainCatalogRecipe(kc.nombre || 'Llavero', hwLabel, price, (kc.items || []).length),
+    instruction: 'Copiamos el llavero elegido. Entrá al chat de Satana, pegalo y hacé tu pedido.'
+}));
+header.appendChild(titleEl);
+header.appendChild(buyBtn);
+
+const strip = document.createElement('div');
+strip.className = 'design-strip kc-catalog-strip';
+
+if (hasAroLeft) {
+const endLeft = document.createElement('div');
+endLeft.className = 'kc-end';
+const imgLeft = document.createElement('img');
+imgLeft.className = 'kc-cap kc-cap-aro-left';
+imgLeft.src = caps.ARO_LEFT;
+imgLeft.alt = 'Aro';
+imgLeft.draggable = false;
+const leftCharmObj = kc.leftCharm ? findCharmByCode(kc.leftCharm) : null;
+endLeft.appendChild(imgLeft);
+endLeft.appendChild(createStaticCharmWrapper(leftCharmObj, !leftCharmObj, 'silver'));
+strip.appendChild(endLeft);
+}
+
+(kc.items || []).forEach(it => {
+const ch = findCharmByCode(it.c);
+strip.appendChild(createStaticCharmWrapper(ch, !!it.s, it.m || 'silver'));
+});
+
+if (hasGanchoRight) {
+const endRight = document.createElement('div');
+endRight.className = 'kc-end';
+const rightCharmObj = kc.rightCharm ? findCharmByCode(kc.rightCharm) : null;
+const imgRight = document.createElement('img');
+imgRight.className = 'kc-cap kc-cap-gancho-right';
+imgRight.src = caps.GANCHO_RIGHT;
+imgRight.alt = 'Gancho';
+imgRight.draggable = false;
+endRight.appendChild(createStaticCharmWrapper(rightCharmObj, !rightCharmObj, 'silver'));
+endRight.appendChild(imgRight);
+strip.appendChild(endRight);
+}
+
+attachDragScroll(strip);
+card.appendChild(header);
+card.appendChild(strip);
+fragment.appendChild(card);
+});
+container.appendChild(fragment);
+}
+function initVariosCatalog() {
+const container = document.getElementById('varios-list');
+if (!container || typeof CATALOG_VARIOS === 'undefined' || !CATALOG_VARIOS.length) return;
+const cur = CONFIG.currency || '$';
+const fragment = document.createDocumentFragment();
+CATALOG_VARIOS.forEach(item => {
+const price = item.price || 0;
+const card = document.createElement('div');
+card.className = 'design-card';
+
+const header = document.createElement('div');
+header.className = 'design-card-header';
+const titleEl = document.createElement('span');
+titleEl.className = 'design-title';
+titleEl.textContent = item.nombre || 'Accesorio';
+const buyBtn = createCatalogBuyButton(cur, price, () => startOrder({
+    copyText: buildVariosRecipe(item.nombre || 'Accesorio', price),
+    instruction: 'Copiamos el producto elegido. Entrá al chat de Satana, pegalo y hacé tu pedido.'
+}));
+header.appendChild(titleEl);
+header.appendChild(buyBtn);
+
+const stage = document.createElement('div');
+stage.className = 'varios-stage';
+if (item.src) {
+const img = document.createElement('img');
+img.className = 'varios-img';
+img.src = item.src;
+img.alt = item.nombre || '';
+img.draggable = false;
+stage.appendChild(img);
+}
+if (item.descripcion) {
+const desc = document.createElement('p');
+desc.className = 'varios-desc';
+desc.textContent = item.descripcion;
+stage.appendChild(desc);
+}
+
+card.appendChild(header);
+card.appendChild(stage);
+fragment.appendChild(card);
+});
+container.appendChild(fragment);
+}
+function calcCatalogBraceletPrice(br) {
+if (typeof br.price === 'number') return br.price;
+let total = 0;
+(br.items || []).forEach(it => {
+total += getLinkPrice(!!it.s, it.m || 'silver');
+});
+return total;
+}
+function initDesignsCatalog() {
+initKeychainsCatalog();
+initVariosCatalog();
+const container = document.getElementById('designs-list');
+if (!container) return;
+const hasBasic = (typeof CATALOG_BRACELETS !== 'undefined' && Array.isArray(CATALOG_BRACELETS) && CATALOG_BRACELETS.length > 0);
+const hasCurated = (typeof DESIGNS_DB !== 'undefined' && Array.isArray(DESIGNS_DB) && DESIGNS_DB.length > 0);
+if (!hasBasic && !hasCurated) return;
+const cur = CONFIG.currency || '$';
+const fragment = document.createDocumentFragment();
+
+if (hasBasic) {
+CATALOG_BRACELETS.forEach((br) => {
+const items = (br && br.items) ? br.items : [];
+if (items.length === 0) return;
+const price = calcCatalogBraceletPrice(br);
+const allPlain = items.every(it => !!it.s);
+
+const card = document.createElement('div');
+card.className = 'design-card';
+
+const header = document.createElement('div');
+header.className = 'design-card-header';
+const titleEl = document.createElement('span');
+titleEl.className = 'design-title';
+titleEl.textContent = br.nombre || 'Pulsera';
+const buyBtn = createCatalogBuyButton(cur, price, () => startOrder({
+    copyText: buildDesignRecipe(br.nombre || 'Pulsera', price, items.length, allPlain ? 'eslabones' : 'dijes'),
+    instruction: 'Copiamos el diseño. Entrá al chat de Satana, pegalo y hacé tu pedido.'
+}));
+header.appendChild(titleEl);
+header.appendChild(buyBtn);
+
+const strip = document.createElement('div');
+strip.className = 'design-strip';
+items.forEach((it) => {
+const ch = it.s ? null : findCharmByCode(it.c);
+strip.appendChild(createStaticCharmWrapper(ch, !!it.s, it.m || 'silver'));
+});
+attachDragScroll(strip);
+
+card.appendChild(header);
+card.appendChild(strip);
+fragment.appendChild(card);
+});
+}
+
+if (hasCurated) {
 DESIGNS_DB.forEach((design) => {
 const charms = (design && design.charms) ? design.charms : [];
 if (charms.length === 0) return;
-// Precio: primer dije = broche especial (emptyP), el resto a charmP.
+// Precio fijo de pulseras temáticas del catálogo.
 const price = 32000;
 
 const card = document.createElement('div');
@@ -1338,15 +2413,10 @@ header.className = 'design-card-header';
 const titleEl = document.createElement('span');
 titleEl.className = 'design-title';
 titleEl.textContent = design.nombre || '';
-// Botón unificado: pedir + precio (con el logo IG sutil), en el lugar del precio.
-const buyBtn = document.createElement('button');
-buyBtn.type = 'button';
-buyBtn.className = 'design-buy';
-buyBtn.innerHTML = `<svg class="ig" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span class="pedir">Pedir</span><span class="price">${cur}${price.toLocaleString()}</span>`;
-buyBtn.onclick = () => startOrder({
+const buyBtn = createCatalogBuyButton(cur, price, () => startOrder({
     copyText: buildDesignRecipe(design.nombre || 'Diseño', price, charms.length),
     instruction: 'Copiamos el diseño. Entrá al chat de Satana, pegalo y hacé tu pedido.'
-});
+}));
 header.appendChild(titleEl);
 header.appendChild(buyBtn);
 
@@ -1365,6 +2435,7 @@ card.appendChild(header);
 card.appendChild(strip);
 fragment.appendChild(card);
 });
+}
 container.appendChild(fragment);
 }
 // --- GENERADOR CANVAS ---
@@ -1391,11 +2462,14 @@ const startY = (canvas.height - itemH) / 2;
 const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : { DEFAULT: '' };
 const frameDefaultImg = await loadImage(safeFrames.DEFAULT);
 const frameFirstImg = (safeFrames.FIRST) ? await loadImage(safeFrames.FIRST) : frameDefaultImg;
+const frameGoldDefaultImg = (safeFrames.GOLD_DEFAULT) ? await loadImage(safeFrames.GOLD_DEFAULT) : frameDefaultImg;
+const frameGoldFirstImg = (safeFrames.GOLD_FIRST) ? await loadImage(safeFrames.GOLD_FIRST) : frameGoldDefaultImg;
 for(let i=0; i<wrappers.length; i++) {
 const wrapper = wrappers[i];
 const charmImg = await loadImage(wrapper.querySelector('.charm-img-layer').src);
 const isSpecial = (wrapper.dataset.type === "special");
-const frameToUse = isSpecial ? frameFirstImg : frameDefaultImg;
+const isGold = (wrapper.dataset.metal === "gold");
+const frameToUse = isGold ? (isSpecial ? frameGoldFirstImg : frameGoldDefaultImg) : (isSpecial ? frameFirstImg : frameDefaultImg);
 const x = startX + (i * (itemW - overlap));
 const y = startY;
 const chW = itemW * CONFIG.render.scaleX;
@@ -1405,7 +2479,7 @@ const chY = y + ((itemH/2) + (itemH * CONFIG.render.moveY) - (chH/2));
 ctx.shadowColor = "rgba(0,0,0,0.15)";
 ctx.shadowBlur = 15;
 ctx.shadowOffsetY = 10;
-if(charmImg) drawImageProp(ctx, charmImg, chX, chY, chW, chH);
+if(charmImg && !isSpecial) drawImageProp(ctx, charmImg, chX, chY, chW, chH);
 if(frameToUse) ctx.drawImage(frameToUse, x, y, itemW, itemH);
 ctx.shadowColor = "transparent";
 }
@@ -1426,6 +2500,117 @@ try { ctx.letterSpacing = "0px"; } catch (e) {}
 const priceText = totalPriceDisplay ? totalPriceDisplay.innerText : "$0";
 ctx.font = '600 24px "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
 ctx.fillText(`Total  ${priceText}`, canvas.width/2, canvas.height - 40);
+return canvas;
+}
+async function generateKeychainCanvas() {
+try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+const itemW = 220;
+const itemH = Math.round(itemW * (CONFIG.render.frameHeight / CONFIG.render.frameWidth));
+const overlap = itemW * 0.025;
+const capJoinOverlap = Math.round(itemW * 0.085);
+const safeFrames = (typeof FRAMES !== 'undefined') ? FRAMES : { DEFAULT: '' };
+const caps = (typeof KEYCHAIN_CAPS !== 'undefined') ? KEYCHAIN_CAPS : { ARO_LEFT: '', GANCHO_RIGHT: '' };
+const frameDefaultImg = await loadImage(safeFrames.DEFAULT);
+const frameFirstImg = safeFrames.FIRST ? await loadImage(safeFrames.FIRST) : frameDefaultImg;
+const frameGoldDefaultImg = safeFrames.GOLD_DEFAULT ? await loadImage(safeFrames.GOLD_DEFAULT) : frameDefaultImg;
+const frameGoldFirstImg = safeFrames.GOLD_FIRST ? await loadImage(safeFrames.GOLD_FIRST) : frameGoldDefaultImg;
+const hasAroLeft = (kcState.mode === 'aro' || kcState.mode === 'ambos');
+const hasGanchoRight = (kcState.mode === 'gancho' || kcState.mode === 'ambos');
+const leftCapImg = hasAroLeft ? await loadImage(caps.ARO_LEFT) : null;
+const rightCapImg = hasGanchoRight ? await loadImage(caps.GANCHO_RIGHT) : null;
+
+const leftCapH = hasAroLeft ? (itemH * 2.80) : 0;
+const leftCapW = leftCapImg ? (leftCapH * (leftCapImg.width / leftCapImg.height)) : 0;
+const rightCapH = hasGanchoRight ? (itemH * 1.95) : 0;
+const rightCapW = rightCapImg ? (rightCapH * (rightCapImg.width / rightCapImg.height)) : 0;
+
+// Secuencia completa de eslabones: (Aro izq si aplica) + dijes centrales + (Gancho der si aplica)
+const pieces = [];
+if (hasAroLeft) {
+const leftCh = kcState.leftCharm ? findCharmByCode(kcState.leftCharm) : null;
+pieces.push({ src: leftCh ? leftCh.src : null, isSpecial: !leftCh, isGold: false });
+}
+if (kcZone) {
+kcZone.querySelectorAll('.charm-wrapper').forEach(w => {
+pieces.push({
+src: w.querySelector('.charm-img-layer').src,
+isSpecial: w.dataset.type === 'special',
+isGold: w.dataset.metal === 'gold'
+});
+});
+}
+if (hasGanchoRight) {
+const rightCh = kcState.rightCharm ? findCharmByCode(kcState.rightCharm) : null;
+pieces.push({ src: rightCh ? rightCh.src : null, isSpecial: !rightCh, isGold: false });
+}
+
+const linksSpanW = (pieces.length * itemW) - ((pieces.length - 1) * overlap);
+const leftNetW = leftCapW > 0 ? (leftCapW - capJoinOverlap) : 0;
+const rightNetW = rightCapW > 0 ? (rightCapW - capJoinOverlap) : 0;
+const totalW = leftNetW + linksSpanW + rightNetW;
+const maxObjH = Math.max(itemH, leftCapH, rightCapH);
+
+canvas.width = Math.max(920, Math.round(totalW + 140));
+canvas.height = Math.round(maxObjH + 310);
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+const startX = (canvas.width - totalW) / 2;
+const centerY = (canvas.height / 2) + 12;
+const linksStartX = startX + leftNetW;
+
+// 1) Dibujar herrajes de los extremos por debajo del borde de su eslabón
+ctx.shadowColor = "rgba(0,0,0,0.18)";
+ctx.shadowBlur = 14;
+ctx.shadowOffsetY = 8;
+if (leftCapImg && hasAroLeft) {
+ctx.drawImage(leftCapImg, startX, centerY - (leftCapH / 2), leftCapW, leftCapH);
+}
+if (rightCapImg && hasGanchoRight) {
+ctx.drawImage(rightCapImg, linksStartX + linksSpanW - capJoinOverlap, centerY - (rightCapH / 2), rightCapW, rightCapH);
+}
+ctx.shadowColor = "transparent";
+
+// 2) Dibujar cada eslabón en orden
+const startY = centerY - (itemH / 2);
+for (let i = 0; i < pieces.length; i++) {
+const p = pieces[i];
+const charmImg = p.src ? await loadImage(p.src) : null;
+const frameToUse = p.isGold ? (p.isSpecial ? frameGoldFirstImg : frameGoldDefaultImg) : (p.isSpecial ? frameFirstImg : frameDefaultImg);
+const x = linksStartX + (i * (itemW - overlap));
+const y = startY;
+const chW = itemW * CONFIG.render.scaleX;
+const chH = itemH * CONFIG.render.scaleY;
+const chX = x + ((itemW / 2) + (itemW * CONFIG.render.moveX) - (chW / 2));
+const chY = y + ((itemH / 2) + (itemH * CONFIG.render.moveY) - (chH / 2));
+ctx.shadowColor = "rgba(0,0,0,0.15)";
+ctx.shadowBlur = 14;
+ctx.shadowOffsetY = 9;
+if (charmImg && !p.isSpecial) drawImageProp(ctx, charmImg, chX, chY, chW, chH);
+if (frameToUse) ctx.drawImage(frameToUse, x, y, itemW, itemH);
+ctx.shadowColor = "transparent";
+}
+
+const textY = 80;
+ctx.textAlign = "center";
+if (CONFIG.LOGO && CONFIG.LOGO.trim() !== "") {
+const logoImg = await loadImage(CONFIG.LOGO);
+if (logoImg) {
+const logoSize = 60;
+ctx.drawImage(logoImg, (canvas.width / 2) - (logoSize / 2), textY - 70, logoSize, logoSize);
+}
+}
+ctx.fillStyle = "#3A332B";
+ctx.font = '400 22px "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
+try { ctx.letterSpacing = "5px"; } catch (e) {}
+ctx.fillText("ITALIAN BRACELETS · LLAVERO", canvas.width / 2, textY + 30);
+try { ctx.letterSpacing = "0px"; } catch (e) {}
+const cur = CONFIG.currency || '$';
+const priceText = `${cur}${getKeychainTotal().toLocaleString()}`;
+ctx.font = '600 24px "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
+ctx.fillText(`Total  ${priceText}`, canvas.width / 2, canvas.height - 40);
 return canvas;
 }
 // --- ROTAR CANVAS 90° (para visualización vertical) ---
@@ -1489,7 +2674,7 @@ document.getElementById('btn-clear').onclick = () => {
 const wrappers = Array.from(zone.querySelectorAll('.charm-wrapper'));
 if(!wrappers.length) return;
 // Snapshot para poder deshacer el vaciado completo.
-const snapshot = wrappers.map(w => ({ c: w.dataset.name, s: w.dataset.type === 'special' }));
+const snapshot = wrappers.map(w => ({ c: w.dataset.name, s: w.dataset.type === 'special', m: w.dataset.metal || 'silver' }));
 zone.innerHTML = '<div class="empty-msg" id="empty-text"><span>Pulsera vacía</span></div>';
 updateTotal();
 saveBracelet();
@@ -1498,7 +2683,7 @@ const emptyText = document.getElementById('empty-text');
 if(emptyText) emptyText.style.display = 'none';
 snapshot.forEach(item => {
 const charm = findCharmByCode(item.c);
-if(charm) zone.appendChild(createCharmWrapper(charm, item.s));
+if(charm) zone.appendChild(createCharmWrapper(charm, item.s, item.m));
 });
 updateTotal();
 saveBracelet();
@@ -1515,6 +2700,7 @@ btn.disabled = true;
 try {
     const canvas = await generateCanvas();
     if(canvas) {
+        currentPreviewKind = 'pulsera';
         openViewModal(canvas);
     }
 } catch(e) {
@@ -1537,9 +2723,10 @@ function buildOrderRecipe() {
     wrappers.forEach((w, idx) => {
         total += parseFloat(w.dataset.price) || 0;
         const isSpecial = w.dataset.type === 'special';
+        const isGold = w.dataset.metal === 'gold';
         const name = w.dataset.name || '';
-        const label = isSpecial ? 'Broche' : (name ? `Dije #${name}` : 'Dije');
-        lines.push(`${idx + 1}. ${label}`);
+        const label = isSpecial ? 'Eslabón liso' : (name ? `Dije #${name}` : 'Dije');
+        lines.push(`${idx + 1}. ${label} (${isGold ? 'Dorado' : 'Plateado'})`);
     });
     const n = wrappers.length;
     const msg =
@@ -1634,7 +2821,7 @@ window.closeOrderModal = closeOrderModal;
     save.onclick = function() {
         if (!pendingImage) return;
         const a = document.createElement('a');
-        a.download = 'pulsera-satana.jpg';
+        a.download = (currentPreviewKind === 'llavero') ? 'llavero-satana.jpg' : 'pulsera-satana.jpg';
         a.href = pendingImage.toDataURL('image/jpeg', 0.92);
         a.click();
     };
@@ -1651,9 +2838,20 @@ window.closeOrderModal = closeOrderModal;
     };
 })();
 // Receta para un diseño del catálogo: el nombre es identificador inequívoco.
-function buildDesignRecipe(nombre, price, count) {
+function buildDesignRecipe(nombre, price, count, unitLabel) {
     const cur = CONFIG.currency || '$';
-    return `¡Hola Satana! 🖤 Quiero pedir el diseño "${nombre}" (${count} dijes).\n\n` +
+    const unit = unitLabel || 'dijes';
+    return `¡Hola Satana! 🖤 Quiero pedir la pulsera del catálogo "${nombre}" (${count} ${unit}).\n\n` +
+        `Total ${cur}${price.toLocaleString()}`;
+}
+function buildKeychainCatalogRecipe(nombre, hwLabel, price, count) {
+    const cur = CONFIG.currency || '$';
+    return `¡Hola Satana! 🖤 Quiero pedir el llavero del catálogo "${nombre}" (${hwLabel} · ${count} eslabones).\n\n` +
+        `Total ${cur}${price.toLocaleString()}`;
+}
+function buildVariosRecipe(nombre, price) {
+    const cur = CONFIG.currency || '$';
+    return `¡Hola Satana! 🖤 Quiero pedir "${nombre}".\n\n` +
         `Total ${cur}${price.toLocaleString()}`;
 }
 const btnOrder = document.getElementById('btn-order-instagram');
@@ -1683,16 +2881,17 @@ btnShareModal.onclick = function() {
         const bin = atob(dataUrl.split(',')[1]);
         const arr = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        file = new File([arr], 'pulsera-satana.jpg', { type: 'image/jpeg' });
+        file = new File([arr], (currentPreviewKind === 'llavero') ? 'llavero-satana.jpg' : 'pulsera-satana.jpg', { type: 'image/jpeg' });
     } catch (e) { return; }
+    const shareText = (currentPreviewKind === 'llavero') ? '¡Mirá mi llavero Satana! 🖤' : '¡Mirá mi pulsera Satana! 🖤';
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({
             files: [file],
             title: CONFIG.brandName || 'Satana',
-            text: '¡Mirá mi pulsera Satana! 🖤'
+            text: shareText
         }).catch(() => {});
     } else if (navigator.share) {
-        navigator.share({ title: CONFIG.brandName || 'Satana', text: '¡Mirá mi pulsera Satana! 🖤' }).catch(() => {});
+        navigator.share({ title: CONFIG.brandName || 'Satana', text: shareText }).catch(() => {});
     } else {
         alert('Tu dispositivo no permite compartir directamente. Usá Descargar.');
     }
