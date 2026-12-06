@@ -96,14 +96,15 @@ gap: 15px;
 height: 100%;
 }
 .brand-logo {
-height: 70px;
-width: 70px;
-object-fit: cover;
+height: 54px;
+width: auto;
+object-fit: contain;
 border: none;
 border-radius: 0;
 padding: 0;
 background-color: transparent;
-display: none;
+display: block;
+flex-shrink: 0;
 }
 .subtitle {
 font-family: var(--font-ui);
@@ -1204,8 +1205,8 @@ cursor:pointer;
         gap: 10px;
     }
     .brand-logo {
-        height: 54px;
-        width: 54px;
+        height: 42px;
+        width: auto;
     }
     .subtitle {
         font-size: 0.66rem;
@@ -1394,7 +1395,7 @@ cursor:pointer;
 <div class="app-container">
 <div class="header">
 <div class="header-branding">
-<img id="app-logo" class="brand-logo" alt="Logo" />
+<img id="app-logo" class="brand-logo" src="logo-header.png" alt="Satana!" onerror="if(typeof CONFIG!=='undefined'&&CONFIG.LOGO&&!this.dataset.fb){this.dataset.fb='1';this.src=CONFIG.LOGO;}" />
 <div class="brand-text-wrapper">
 <div class="subtitle">Italian Bracelets</div>
 </div>
@@ -1675,7 +1676,7 @@ zone = document.getElementById('bracelet-zone');
 catalogContainer = document.getElementById('catalog-container');
 totalPriceDisplay = document.getElementById('total-price');
 const logoImg = document.getElementById('app-logo');
-if (CONFIG.LOGO && CONFIG.LOGO.trim() !== "") {
+if (logoImg && !logoImg.getAttribute('src') && CONFIG.LOGO && CONFIG.LOGO.trim() !== "") {
 logoImg.src = CONFIG.LOGO;
 logoImg.style.display = "block";
 }
